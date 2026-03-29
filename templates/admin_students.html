@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}All Students{% endblock %}
+
+{% block content %}
+
+<style>
+
+.container{
+width:1000px;
+background:white;
+padding:40px;
+border-radius:12px;
+box-shadow:0 12px 30px rgba(0,0,0,0.2);
+}
+
+.container h2{
+text-align:center;
+margin-bottom:30px;
+color:#1f2937;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+table th{
+background:#4f46e5;
+color:white;
+padding:12px;
+text-align:left;
+}
+
+table td{
+padding:12px;
+border-bottom:1px solid #eee;
+}
+
+table tr:hover{
+background:#f9fafb;
+}
+
+.resume{
+color:#4f46e5;
+text-decoration:none;
+font-weight:500;
+}
+
+.resume:hover{
+text-decoration:underline;
+}
+
+</style>
+
+
+<div class="container">
+
+<h2>All Registered Students</h2>
+
+<table>
+
+<tr>
+<th>Name</th>
+<th>Department</th>
+<th>CGPA</th>
+<th>Resume</th>
+</tr>
+
+{% for student in students %}
+
+<tr>
+
+<td>{{ student.student_name }}</td>
+<td>{{ student.department }}</td>
+<td>{{ student.cgpa }}</td>
+
+<td>
+<a class="resume" href="{{ student.resume }}" target="_blank">
+View Resume
+</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

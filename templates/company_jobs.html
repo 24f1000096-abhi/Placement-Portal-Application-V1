@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Company Jobs{% endblock %}
+
+{% block content %}
+
+<style>
+
+.jobs-box{
+background:white;
+padding:40px;
+width:800px;
+border-radius:10px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.jobs-box h2{
+text-align:center;
+margin-bottom:25px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+table th{
+background:#4f46e5;
+color:white;
+padding:10px;
+}
+
+table td{
+padding:10px;
+border-bottom:1px solid #ddd;
+}
+
+.view-btn{
+background:#16a34a;
+color:white;
+padding:6px 12px;
+border-radius:5px;
+text-decoration:none;
+}
+
+</style>
+
+<div class="jobs-box">
+
+<h2>Your Jobs</h2>
+
+<table>
+
+<tr>
+<th>Job Title</th>
+<th>Skills</th>
+<th>Salary</th>
+<th>Applicants</th>
+</tr>
+
+{% for job in jobs %}
+
+<tr>
+
+<td>{{ job.title }}</td>
+
+<td>{{ job.skills }}</td>
+
+<td>{{ job.salary }}</td>
+
+<td>
+<a class="view-btn" href="/applicants/{{ job.id }}">View Applicants</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Applied Jobs{% endblock %}
+
+{% block content %}
+
+<style>
+
+.jobs-box{
+background:white;
+padding:40px;
+width:900px;
+border-radius:10px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.jobs-box h2{
+text-align:center;
+margin-bottom:30px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+table th{
+background:#4f46e5;
+color:white;
+padding:12px;
+}
+
+table td{
+padding:12px;
+border-bottom:1px solid #ddd;
+}
+
+.status-applied{
+color:#2563eb;
+font-weight:bold;
+}
+
+.status-approved{
+color:#16a34a;
+font-weight:bold;
+}
+
+.status-rejected{
+color:#dc2626;
+font-weight:bold;
+}
+
+</style>
+
+<div class="jobs-box">
+
+<h2>My Applied Jobs</h2>
+
+<table>
+
+<tr>
+<th>Company</th>
+<th>Job Title</th>
+<th>Skills</th>
+<th>Salary</th>
+<th>Status</th>
+</tr>
+
+{% for app in applications %}
+
+<tr>
+
+<td>{{ app.job.company.company_name }}</td>
+
+<td>{{ app.job.title }}</td>
+
+<td>{{ app.job.skills }}</td>
+
+<td>{{ app.job.salary }}</td>
+
+<td class="
+{% if app.status == 'Applied' %}status-applied{% endif %}
+{% if app.status == 'Approved' %}status-approved{% endif %}
+{% if app.status == 'Rejected' %}status-rejected{% endif %}
+">
+
+{{ app.status }}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

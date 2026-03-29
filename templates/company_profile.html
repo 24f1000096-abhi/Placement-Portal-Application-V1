@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}Company Profile{% endblock %}
+
+{% block content %}
+
+<style>
+
+.profile-box{
+background:white;
+padding:40px;
+width:500px;
+border-radius:10px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.profile-box h2{
+text-align:center;
+margin-bottom:25px;
+color:#111827;
+}
+
+.info{
+margin-bottom:15px;
+font-size:15px;
+color:#374151;
+}
+
+.info strong{
+color:#111827;
+}
+
+.buttons{
+margin-top:20px;
+}
+
+.button{
+display:inline-block;
+margin-right:10px;
+padding:10px 18px;
+background:#4f46e5;
+color:white;
+border-radius:6px;
+text-decoration:none;
+}
+
+.button:hover{
+background:#3730a3;
+}
+
+.applicants{
+background:#16a34a;
+}
+
+.applicants:hover{
+background:#15803d;
+}
+
+</style>
+
+
+<div class="profile-box">
+
+<h2>Company Profile</h2>
+
+{% if company %}
+
+<div class="info">
+<strong>Company Name:</strong> {{ company.company_name }}
+</div>
+
+<div class="info">
+<strong>Industry:</strong> {{ company.industry }}
+</div>
+
+<div class="info">
+<strong>Website:</strong> {{ company.website }}
+</div>
+
+<div class="info">
+<strong>Location:</strong> {{ company.location }}
+</div>
+
+<div class="info">
+<strong>Company Size:</strong> {{ company.company_size }}
+</div>
+
+<div class="info">
+<strong>Description:</strong> {{ company.description }}
+</div>
+
+{% else %}
+
+<p>No company profile found. Please create your profile.</p>
+
+{% endif %}
+
+<div class="buttons">
+
+<a class="button" href="/company_dashboard">Edit Profile</a>
+
+<a class="button" href="/post_job">Post Job</a>
+
+<a class="button applicants" href="/company_jobs">View Applicants</a>
+
+</div>
+
+</div>
+
+{% endblock %}
